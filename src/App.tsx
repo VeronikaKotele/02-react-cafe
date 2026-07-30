@@ -20,11 +20,10 @@ function App() {
   };
 
   const [values, setValues] = useState<Values>({ x: 0, y: 0 });
-  const updateX = () => {
-    // ✅ Оновлюємо лише x, зберігаючи y
+  const updateValue = (key: keyof Values) => {
     setValues({
       ...values,
-      x: values.x + 1,
+      [key]: values[key] + 1,
     });
 
     // ❌ Стан у React — тільки для читання. 
@@ -33,12 +32,6 @@ function App() {
     // Не можна змінювати об'єкт напряму!
     // Це мутація, так не можна
     // values.x += 1; 
-  };
-  const updateY = () => {
-    setValues({
-      ...values,
-      y: values.y + 1,
-    });
   };
 
   return (
@@ -51,8 +44,8 @@ function App() {
     <UserMenu name="Jane Smith" />
     <button onClick={handleClick}>Current: {clicks}</button>
     <p>x: {values.x}, y: {values.y}</p>
-    <button onClick={updateX}>Update x</button>
-    <button onClick={updateY}>Update y</button>
+    <button onClick={() => updateValue("x")}>Update x</button>
+    <button onClick={() => updateValue("y")}>Update y</button>
     </>
   )
 }
