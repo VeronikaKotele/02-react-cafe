@@ -13,6 +13,9 @@ interface Values {
 }
 
 function App() {
+  // ❌ Не можна викликати хуки всередині умов (if), циклів (for) або вкладених функцій
+  // if (isLoggedIn) { const [username, setUsername] = useState("");}
+  // ✅ Потрібно викликати хуки тільки безпосередньо 4в тілі компонента
   const [clicks, setClicks] = useState<number>(0);
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     console.log("I'm a button!", event);
