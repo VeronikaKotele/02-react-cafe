@@ -10,8 +10,9 @@ import UserMenu from './components/UserMenu'
 function App() {
   //const [count, setCount] = useState(0)
 
-  const handleClick = () => {
-    console.log("I'm a button!");
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>
+) => {
+    console.log("I'm a button!", event);
   };
 
   return (
