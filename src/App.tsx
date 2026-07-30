@@ -10,6 +10,10 @@ import UserMenu from './components/UserMenu'
 function App() {
   //const [count, setCount] = useState(0)
 
+  const handleClick = () => {
+    console.log("I'm a button!");
+  };
+
   return (
     <>
     <Alert type="success" />
@@ -18,6 +22,7 @@ function App() {
     <Button variant="secondary" text="Follow" />
     <UserMenu name="John Doe" />
     <UserMenu name="Jane Smith" />
+    <button onClick={handleClick}>Click me!</button>
     </>
   )
 }
