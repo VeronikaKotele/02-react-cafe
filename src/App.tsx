@@ -1,4 +1,5 @@
-// import { useState } from 'react'
+// 1. Імпортуємо функцію useState
+import { useState } from 'react'
 // import reactLogo from './assets/react.svg'
 // import viteLogo from './assets/vite.svg'
 // import heroImg from './assets/hero.png'
@@ -8,11 +9,12 @@ import Button from './components/Button'
 import UserMenu from './components/UserMenu'
 
 function App() {
-  //const [count, setCount] = useState(0)
+  // 2. Оголошуємо стан clicks
+  const [clicks, setClicks] = useState(0);
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>
-) => {
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     console.log("I'm a button!", event);
+    setClicks(clicks + 1);
   };
 
   return (
@@ -23,7 +25,7 @@ function App() {
     <Button variant="secondary" text="Follow" />
     <UserMenu name="John Doe" />
     <UserMenu name="Jane Smith" />
-    <button onClick={handleClick}>Click me!</button>
+    <button onClick={handleClick}>Current: {clicks}</button>
     </>
   )
 }
