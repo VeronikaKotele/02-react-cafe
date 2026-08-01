@@ -1,6 +1,7 @@
 import css from './App.module.css';
 import CafeInfo from '../CafeInfo/CafeInfo';
 import VoteOptions from '../VoteOptions/VoteOptions';
+import VoteStats from '../VoteStats/VoteStats';
 import { useState } from 'react';
 import type { Votes } from '../../types/votes';
 import type { VoteType } from '../../types/votes';
@@ -28,6 +29,9 @@ export default function App() {
     setVotes({ good: 0, neutral: 0, bad: 0 });
   };
 
+  const totalVotes = votes.good + votes.neutral + votes.bad;
+  const goodRate = totalVotes > 0 ? votes.good / totalVotes : 0;
+
   return (
     <div className={css.app}>
       <CafeInfo />
@@ -35,6 +39,11 @@ export default function App() {
         onVote={handleVote}
         onReset={resetVotes}
         canReset={votes.good > 0 || votes.neutral > 0 || votes.bad > 0}
+      />
+      <VoteStats
+        votes={votes}
+        totalVotes={totalVotes}
+        positiveRate={goodRate}
       />
     </div>
   );
