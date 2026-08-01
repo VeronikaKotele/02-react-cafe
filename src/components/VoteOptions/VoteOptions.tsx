@@ -26,7 +26,7 @@ export default function VoteOptions({
       <button
         onClick={onReset}
         className={`${css.button} ${css.reset}`}
-        disabled={!canReset}
+        hidden={!canReset}
       >
         Reset
       </button>
